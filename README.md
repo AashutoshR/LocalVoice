@@ -146,7 +146,7 @@ node --check frontend/app.js
 .venv\Scripts\python.exe -m compileall -q localvoice scripts
 ```
 
-The publication review passed **39 tests** in the full local environment. A clean source copy without downloaded assets passed **36 tests**, with **three optional-asset tests skipped**. JavaScript syntax checks and live CUDA playground requests also passed. See [verification notes](docs/VERIFICATION.md) for coverage and limits. ML tests skip when optional dependencies/assets are unavailable; GPU training is not part of the unit-test suite.
+The full local suite passed **44 tests** after the asset-recovery update, including checks for restored dataset paths. An earlier clean source copy without downloaded assets passed **36 tests**, with **three optional-asset tests skipped**. JavaScript syntax checks and live CUDA playground requests also passed. See [verification notes](docs/VERIFICATION.md) for coverage and limits. ML tests skip when optional dependencies/assets are unavailable; GPU training is not part of the unit-test suite.
 
 ## Limitations
 

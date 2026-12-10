@@ -7,6 +7,35 @@ from localvoice.audio import augment, decode_audio
 from localvoice.core import normalize, score, validate_manifest
 
 
+@pytest.mark.parametrize('path_style', ['manifest', 'project', 'windows-project', 'absolute', 'local-data'])
+def test_manifest_resolves_restored_paths_and_preserves_existing_paths(tmp_path, monkeypatch, path_style):
+    from localvoice import core
+
+    monkeypatch.setattr(core, 'ROOT', tmp_path)
+    folder = tmp_path / 'data' / 'supplement'
+    audio = folder / 'audio' / 'sample.wav'
+    audio.parent.mkdir(parents=True)
+    audio.write_bytes(b'saved audio')
+    paths = {
+        'manifest': 'audio/sample.wav',
+        'project': 'data/supplement/audio/sample.wav',
+        'windows-project': 'data\\supplement\\audio\\sample.wav',
+        'absolute': str(audio),
+        'local-data': 'data/supplement/audio/sample.wav',
+    }
+    expected = audio
+    if path_style == 'local-data':
+        expected = folder / paths[path_style]
+        expected.parent.mkdir(parents=True)
+        expected.write_bytes(b'manifest-local audio')
+    manifest = folder / 'manifest.csv'
+    with manifest.open('w', encoding='utf-8', newline='') as output:
+        writer = csv.writer(output)
+        writer.writerow(['audio_path', 'transcript', 'speaker_id', 'split', 'duration_seconds'])
+        writer.writerow([paths[path_style], 'hablamos español', '', 'train', 1])
+    assert core.read_manifest(manifest)[0]['audio_path'] == str(expected.resolve())
+
+
 def test_atomic_json_retries_temporary_windows_lock(tmp_path, monkeypatch):
     import json
     from pathlib import Path

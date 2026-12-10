@@ -32,4 +32,6 @@ The release provides `assets-manifest.json` with per-file and per-archive SHA-25
 
 Project-specific absolute paths in text metadata are made relative for portability. Original historical fingerprints are preserved, so regenerating a fingerprint after restoring to a new directory can produce a different value. Model weights and audio remain byte-for-byte copies. Logs and interrupted downloads have no restoration role.
 
+The dataset loader accepts the restored project-relative audio paths with either Windows or forward slashes. It also retains support for the original absolute paths and paths relative to each dataset manifest.
+
 Tiny pretrained baselines may still download their pinned upstream model on first use. The saved Tiny fine-tuned checkpoints are included. External package caches and the old Python environment are outside the snapshot.

@@ -85,8 +85,13 @@ def read_manifest(path=None):
             raise ValueError(f"Manifest needs columns: {', '.join(sorted(required))}")
         rows = list(reader)
     for row in rows:
-        p = Path(row["audio_path"])
-        row["audio_path"] = str((path.parent / p).resolve() if not p.is_absolute() else p)
+        p = Path(row["audio_path"].replace("\\", "/"))
+        if not p.is_absolute():
+            base = path.parent
+            if p.parts[:1] == ("data",) and not (base / p).exists() and (ROOT / p).exists():
+                base = ROOT
+            p = (base / p).resolve()
+        row["audio_path"] = str(p)
     return rows
 
 
