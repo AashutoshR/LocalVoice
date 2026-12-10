@@ -12,6 +12,7 @@ runs/*
 *.log
 archives/
 .publish/
+.asset-downloads/
 build/
 dist/
 .coverage

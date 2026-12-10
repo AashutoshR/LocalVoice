@@ -6,7 +6,7 @@ LocalVoice pairs a Python/CUDA experiment pipeline with a responsive web dashboa
 
 ![LocalVoice experiment board showing measured fine-tuning results and training-memory tradeoffs](docs/research-method-results-20261101.png)
 
-[Results](#measured-results) · [Quickstart](#quickstart) · [Training](#training-and-reproducibility) · [Verification](#verification) · [Limitations](#limitations)
+[Results](#measured-results) · [Datasets & checkpoints](#restore-the-datasets-and-trained-models) · [Quickstart](#quickstart) · [Training](#training-and-reproducibility) · [Verification](#verification) · [Limitations](#limitations)
 
 ## What it does
 
@@ -93,7 +93,17 @@ python -m localvoice.cli serve
 
 Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)**. The base installation runs the dashboard and CPU/API tests. For transcription and training, install the `ml` extra (`python -m pip install -e '.[ml,dev]'`) and a PyTorch build appropriate for your hardware. The measured training environment is recorded in [requirements-lock.txt](requirements-lock.txt); that Windows/CUDA snapshot is not a universal installation lock.
 
-**Fresh-clone behavior:** downloaded data, model weights, and local checkpoints are excluded from Git. The live dashboard shows runs as planned until you prepare data and train/evaluate locally. Published results and screenshots remain available in the documentation; they are not preloaded checkpoints.
+**Fresh-clone behavior** — datasets and checkpoints are available in the [Spanish assets release](https://github.com/AashutoshR/LocalVoice/releases/tag/assets-2026-12-10). A source-only clone shows planned runs until you restore those assets or prepare and train locally.
+
+### Restore the datasets and trained models
+
+From a fresh checkout, run this with Python 3.11–3.13 to download and restore the archived project assets.
+
+```powershell
+python scripts/restore_assets.py
+```
+
+The command verifies archive and individual-file SHA-256 hashes, restores one archive at a time, and removes each downloaded ZIP after extraction. It restores Spanish audio and source datasets, prepared features, model weights, and the saved experiment checkpoints and predictions. Install the project dependencies afterward to run the workbench. Allow about 31 GB for the extracted assets plus space for one archive. [Backup contents and recovery details](docs/ASSET_BACKUP.md).
 
 ## Try speech recognition
 

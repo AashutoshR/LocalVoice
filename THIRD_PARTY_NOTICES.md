@@ -1,7 +1,10 @@
 # External models, datasets and research
 
 Downloaded models, audio corpora and local training checkpoints are not included
-in this source upload. External resources retain their own licenses and terms.
+in the Git source checkout. They are distributed separately in the
+[Spanish assets release](https://github.com/AashutoshR/LocalVoice/releases/tag/assets-2026-12-10),
+which includes attribution and license copies. External resources retain their
+own licenses and terms.
 
 | Resource | Attribution / source | Stated license |
 | --- | --- | --- |
